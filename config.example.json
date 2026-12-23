@@ -1,0 +1,15 @@
+{
+  "listen": "127.0.0.1:8080",
+  "public_origin": "http://127.0.0.1:8080",
+  "data_dir": "./data",
+  "session_ttl": "12h",
+  "development_http": true,
+  "local_sources": {},
+  "remote_git_urls": [],
+  "agents": {
+    "profiles": [],
+    "max_concurrent": 2,
+    "allow_trusted_local": false,
+    "allow_container_egress": false
+  }
+}

@@ -1,0 +1,7 @@
+# Use a digest-pinned Python image compatible with the selected Aider release.
+ARG BASE_IMAGE
+FROM ${BASE_IMAGE}
+ARG CLI_VERSION
+RUN python -m pip install --no-cache-dir "aider-chat==${CLI_VERSION}"
+WORKDIR /workspace
+USER 1000:1000

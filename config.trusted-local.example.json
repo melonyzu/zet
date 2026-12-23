@@ -1,0 +1,29 @@
+{
+  "listen": "127.0.0.1:8080",
+  "public_origin": "http://127.0.0.1:8080",
+  "data_dir": "./data",
+  "session_ttl": "12h",
+  "development_http": true,
+  "local_sources": {},
+  "remote_git_urls": [],
+  "agents": {
+    "max_concurrent": 2,
+    "allow_trusted_local": true,
+    "profiles": [
+      {
+        "id": "codex-local",
+        "provider": "codex",
+        "name": "Codex (trusted local)",
+        "execution": "local",
+        "use_host_home": true
+      },
+      {
+        "id": "claude-local",
+        "provider": "claude",
+        "name": "Claude Code (trusted local)",
+        "execution": "local",
+        "use_host_home": true
+      }
+    ]
+  }
+}

@@ -1,0 +1,8 @@
+# Build with a digest-pinned Node base image and an exact CLI package version.
+ARG BASE_IMAGE
+FROM ${BASE_IMAGE}
+ARG CLI_PACKAGE
+ARG CLI_VERSION
+RUN npm install --global "${CLI_PACKAGE}@${CLI_VERSION}" && npm cache clean --force
+WORKDIR /workspace
+USER 1000:1000

@@ -1,0 +1,12 @@
+# Optional build recipe only. No controller or socket is exposed by Compose.
+services:
+  artifact:
+    profiles: [build]
+    image: zet-build:local
+    build:
+      context: .
+      target: artifact
+    command: ["version"]
+    network_mode: none
+    read_only: true
+    cap_drop: [ALL]

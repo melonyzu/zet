@@ -1,0 +1,13 @@
+.git
+**/node_modules
+web/dist
+web/test-results
+web/playwright-report
+bin
+data
+zet.json
+*.db
+*.db-*
+.env*
+**/__pycache__
+**/*.pyc

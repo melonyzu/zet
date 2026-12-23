@@ -1,0 +1,15 @@
+[Unit]
+Description=Zet local workspace
+After=network.target
+
+[Service]
+Type=simple
+UMask=0077
+EnvironmentFile=-%h/.config/zet/credentials.env
+ExecStart=%h/.local/bin/zet serve --config %h/.config/zet/zet.json
+Restart=on-failure
+RestartSec=3
+TimeoutStopSec=75
+
+[Install]
+WantedBy=default.target

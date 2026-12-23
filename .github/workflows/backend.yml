@@ -1,0 +1,45 @@
+name: Build and test
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  backend:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version-file: go.mod
+          cache: true
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '24'
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+      - run: go mod verify
+      - run: make check
+      - run: go test -tags webui ./internal/api
+      - run: make race
+      - run: make smoke
+      - run: make smoke-runner
+      - run: make smoke-jobs
+      - run: make smoke-release
+      - name: Build container artifact
+        run: |
+          docker build --output type=local,dest=/tmp/zet-build .
+          /tmp/zet-build/zet version
+      - run: bash scripts/probe-git.sh
+      - name: Browser tests
+        working-directory: web
+        run: |
+          npx playwright install --with-deps chromium
+          npm run e2e
+      - name: Offline container smoke
+        run: |
+          docker pull busybox:1.37.0-glibc
+          image=$(docker image inspect --format '{{.Id}}' busybox:1.37.0-glibc)
+          ZET_TEST_IMAGE="$image" go test -v -run '^TestDockerLive$' ./internal/runner
